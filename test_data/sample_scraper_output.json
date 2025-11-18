@@ -1,0 +1,38 @@
+{
+  "job_id": "test-job-123",
+  "input_type": "ADDRESS",
+  "input_data": "123 Main St, Phoenix, AZ 85001",
+  "property_data": {
+    "acreage": "2.5 Acres",
+    "assessed_value": "$50,000",
+    "legal_description": "LOT 5 BLOCK 2 MESA SUBDIVISION",
+    "owner_name": "John Doe",
+    "county": "Maricopa"
+  },
+  "comps": [
+    {
+      "sold_price": "$45,000",
+      "lot_size_acres": "2.0 acres",
+      "sold_date": "Oct 2024"
+    },
+    {
+      "sold_price": "$55,000",
+      "lot_size_acres": "3.0 acres",
+      "sold_date": "Sep 2024"
+    },
+    {
+      "sold_price": "$48,000",
+      "lot_size_acres": "2.3 acres",
+      "sold_date": "Aug 2024"
+    }
+  ],
+  "coordinates": {
+    "latitude": 33.4484,
+    "longitude": -112.0740,
+    "formatted_address": "123 Main St, Phoenix, AZ 85001, USA"
+  },
+  "flood_zone": false,
+  "flood_zone_code": null,
+  "errors": []
+}
+

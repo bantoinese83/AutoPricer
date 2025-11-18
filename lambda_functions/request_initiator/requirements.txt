@@ -1,0 +1,3 @@
+boto3>=1.28.0
+# Note: webhook_validation.py uses standard library only (hmac, hashlib, base64)
+

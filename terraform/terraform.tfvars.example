@@ -1,0 +1,14 @@
+aws_region        = "us-east-1"
+environment       = "dev"
+slack_webhook_url = "https://hooks.slack.com/services/YOUR/WEBHOOK/URL"
+ecr_repository_url = "123456789012.dkr.ecr.us-east-1.amazonaws.com/autopricer-scraper"
+ecs_subnet_ids    = ["subnet-12345678", "subnet-87654321"]
+
+# Optional: VPC configuration for production (recommended)
+# vpc_id = "vpc-12345678"
+# vpc_security_group_ids = ["sg-12345678"]
+
+# Optional: Webhook security (set via AWS Secrets Manager or Parameter Store)
+# TWILIO_AUTH_TOKEN - Set in Lambda environment or Secrets Manager
+# SLACK_SIGNING_SECRET - Set in Lambda environment or Secrets Manager
+

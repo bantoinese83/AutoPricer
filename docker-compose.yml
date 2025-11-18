@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  # Local SQS emulator (optional - for full local testing)
+  localstack:
+    image: localstack/localstack:latest
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=sqs,dynamodb,lambda
+      - DEBUG=1
+      - DATA_DIR=/tmp/localstack/data
+    volumes:
+      - "./localstack-data:/tmp/localstack"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Scraper agent for local testing
+  scraper-agent:
+    build:
+      context: ./scraper_agent
+      dockerfile: Dockerfile
+    volumes:
+      - ./scraper_agent:/app
+      - ./test-data:/app/test-data
+    environment:
+      - SQS_QUEUE_URL=http://localstack:4566/000000000000/PropertyDataQueue
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+      - AWS_DEFAULT_REGION=us-east-1
+    command: python queue_processor.py
+    depends_on:
+      - localstack
+    # Uncomment to run interactively
+    # stdin_open: true
+    # tty: true
+
